@@ -39,9 +39,9 @@ function AboutMe() {
           real operational problems.
         </p>
         <p className="pb-4">
-          I'm the kind of developer who asks how things work in practice before
-          writing code — then builds software that fits how teams operate day to
-          day.
+          I&apos;m the kind of developer who asks how things work in practice
+          before writing code — then builds software that fits how teams operate
+          day to day.
         </p>
         <p>
           Currently, I focus on web, mobile, and ERP-driven development,
