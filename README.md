@@ -1,22 +1,124 @@
 # Portfolio Website
 
-This is my portfolio website I made that tells a bit about me and showcases my projects. Feel free to have a look.
+Personal portfolio website of **Willow Diamada** — a Cum Laude BSIT graduate and
+ERP-focused software developer. It presents an overview of my skills,
+experience, and projects, with live demos and an email contact form.
+
+Live site: `https://spectrMeltdown.github.io/portfolio/`
+Repository: `https://github.com/spectrMeltdown/portfolio`
+
+## Frontend-only by design
+
+This project is **intentionally frontend-only for now**. It is a static site
+served by GitHub Pages from the repository `github.com/spectrMeltdown/portfolio`,
+so there is no server, database, or backend to deploy or maintain.
+
+Everything runs in the browser:
+
+- Content (about, skills, experience, projects) lives in the React components
+  under `src/app/`.
+- Project screenshots are bundled from `src/assets/projects/`.
+- The contact form submits directly to [EmailJS](https://www.emailjs.com/) from
+  the browser; no API of mine relays the message.
+- The resume is a static PDF in `src/assets/`.
+
+A backend may be introduced later (for example, for project analytics or a
+server-side contact endpoint), but nothing in the current architecture requires
+one.
 
 ## Features
 
-- Animated background using [tsparticles](https://particles.js.org/)
-- Animated elements using [framer motion](https://motion.dev/)
-- Contact form that sends emails to me via EmailJS
-- Link to live demos for some projects. Some not yet available or code is not open-source
+- Animated particle background using [tsparticles](https://particles.js.org/),
+  including scroll parallax and speed-based blur that respects
+  `prefers-reduced-motion`
+- Animated elements using [Motion](https://motion.dev/) (`motion/react`)
+- Hero section with a downloadable resume PDF
+- About and skills overview, plus a work experience timeline
+- Project showcase with live-demo links, GitHub links where the code is
+  open-source, and an image carousel with per-project details
+- Contact form that sends emails to me via EmailJS, validated with
+  [Zod](https://zod.dev/) and [React Hook Form](https://react-hook-form.com/),
+  with toast feedback
+- Responsive layout with a dedicated mobile navigation bar
 
 ## Technologies used
 
-- React
-- Typescript
-- Vite
-- Tailwind
+- React 19 + TypeScript
+- Vite 6
+- Tailwind CSS v4 (via `@tailwindcss/vite`)
+- shadcn/ui + Radix UI
 - Motion
-- Shadcn
-- HTML
-- Git
-- Github Pages
+- tsparticles
+- EmailJS
+- React Hook Form + Zod
+- Embla Carousel
+- Font Awesome, Lucide icons
+- Sonner (toasts)
+- Git + GitHub Pages
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- [pnpm](https://pnpm.io/) (the repository ships a `pnpm-lock.yaml`)
+
+### Install
+
+```bash
+pnpm install
+```
+
+### Environment variables
+
+The contact form needs three EmailJS credentials. Copy the example file and
+fill in the values from your EmailJS account:
+
+```bash
+cp .env.example .env
+```
+
+| Variable                      | Purpose                                    |
+| ----------------------------- | ------------------------------------------ |
+| `VITE_EMAILJS_SERVICE_ID`    | EmailJS service ID                         |
+| `VITE_EMAILJS_TEMPLATE_ID`   | EmailJS template ID                        |
+| `VITE_EMAILJS_PUBLIC_KEY`    | EmailJS public key                         |
+
+These values are exposed to the browser by design — EmailJS public keys are
+meant to be shipped to the client. Never put private or account-level secrets
+in a `VITE_` variable.
+
+### Scripts
+
+| Command          | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| `pnpm dev`       | Start the Vite dev server                       |
+| `pnpm build`     | Type-check with `tsc -b` and build to `dist/`    |
+| `pnpm preview`   | Serve the production build locally              |
+| `pnpm lint`      | Run ESLint (Prettier rules included)            |
+| `pnpm deploy`    | Publish `dist/` to the `gh-pages` branch        |
+
+## Deployment
+
+The site is deployed with the `gh-pages` package:
+
+```bash
+pnpm build
+pnpm deploy
+```
+
+`vite.config.ts` sets `base: "/portfolio/"` so assets resolve correctly under
+the `github.com/spectrMeltdown/portfolio` project site. If the repository is
+renamed or moved, update `base` to match the new project path.
+
+## Project structure
+
+```text
+src/
+├── app/            # Page sections: AboutMe, Experience, Projects, Contact, Footer
+├── assets/         # Images and the resume PDF
+├── components/     # UI components (shadcn/ui + project/carousel pieces)
+├── index.css       # Tailwind entrypoint and theme tokens
+├── types.ts        # Shared types and the contact form schema
+└── utils.ts        # cn() helper, project preview loader, EmailJS sender
+```
