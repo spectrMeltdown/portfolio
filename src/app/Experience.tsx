@@ -70,7 +70,7 @@ export function Experience() {
               </article>
 
               {isFaded ? (
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1/2 items-end justify-center bg-gradient-to-t from-background via-background/90 to-transparent pb-6">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1/2 items-end justify-center bg-gradient-to-t from-background via-background/90 to-transparent pb-3">
                   <button
                     type="button"
                     onClick={() => setExpanded(true)}
