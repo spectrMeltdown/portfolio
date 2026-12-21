@@ -104,7 +104,6 @@ in a `VITE_` variable.
 | `pnpm build`   | Type-check with `tsc -b` and build to `dist/` |
 | `pnpm preview` | Serve the production build locally           |
 | `pnpm lint`    | Run ESLint (Prettier rules included)         |
-| `pnpm deploy`  | Publish `dist/` to the `gh-pages` branch     |
 
 ## Theming
 
@@ -118,12 +117,31 @@ its colors from the same palette, so it follows the active theme.
 
 ## Deployment
 
-The site is deployed with the `gh-pages` package:
+The site is deployed automatically by
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Every push to
+`main` runs lint → build → publish; you can also trigger it manually from the
+Actions tab with **Run workflow**.
 
-```bash
-pnpm build
-pnpm deploy
-```
+The workflow uses the official GitHub Pages actions
+(`actions/configure-pages`, `actions/upload-pages-artifact`,
+`actions/deploy-pages`), so it needs a one-time setup on GitHub:
+
+1. **Settings → Pages → Build and deployment → Source → GitHub Actions**
+2. **Settings → Secrets and variables → Actions → Repository secrets** — add
+   the three EmailJS values below so the built site can send mail:
+
+   | Secret                       |
+   | ---------------------------- |
+   | `VITE_EMAILJS_SERVICE_ID`   |
+   | `VITE_EMAILJS_TEMPLATE_ID`  |
+   | `VITE_EMAILJS_PUBLIC_KEY`   |
+
+3. Push to `main` (or run the workflow manually) and wait for the **Deploy**
+   job to finish. The site is then served from
+   `https://spectrMeltdown.github.io/portfolio/`.
+
+The old `gh-pages` branch is no longer used and can be deleted once the first
+workflow run succeeds.
 
 `vite.config.ts` sets `base: "/portfolio/"` so assets resolve correctly under
 the `github.com/spectrMeltdown/portfolio` project site. If the repository is
