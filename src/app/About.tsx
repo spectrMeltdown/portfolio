@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { education, profile, skillGroups } from "@/content/portfolio";
+import { profile, skillGroups } from "@/content/portfolio";
 
 export function About() {
   return (
@@ -28,8 +28,8 @@ export function About() {
                 teams operate day to day.
               </p>
               <p>
-                Currently I focus on web, mobile and ERP-driven development,
-                especially where process automation and usability matter.
+                Currently I focus on web, mobile and API development, especially
+                where process automation and usability matter.
               </p>
             </div>
           </Reveal>
@@ -44,14 +44,13 @@ export function About() {
               </div>
               <div>
                 <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-                  Education
+                  Focus
                 </p>
-                <p className="mt-1 text-sm font-medium">{education.degree}</p>
+                <p className="mt-1 text-sm font-medium">
+                  Web, mobile and API development
+                </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {education.school}
-                </p>
-                <p className="mt-1 text-xs font-medium text-primary">
-                  {education.detail}
+                  Expansion, upgrades and long-term maintenance
                 </p>
               </div>
             </div>

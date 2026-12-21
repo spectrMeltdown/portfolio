@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, type MotionProps } from "motion/react";
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
-import { heroStats, profile, socials } from "@/content/portfolio";
+import { heroStats, profile } from "@/content/portfolio";
 import { HeroCanvas } from "@/components/three/hero-canvas";
 import { cn } from "@/utils";
 import resume from "@/assets/Resume_Willow_Diamada.pdf";
@@ -103,24 +103,6 @@ export function Hero() {
               </div>
             ))}
           </motion.dl>
-
-          <motion.ul
-            {...fade(0.52)}
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
-          >
-            {socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target={social.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className="transition-colors hover:text-primary"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
         </div>
 
         <motion.div

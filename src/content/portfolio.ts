@@ -6,7 +6,7 @@ export const profile = {
   initials: "WD",
   role: "Software Developer",
   tagline:
-    "I build practical software that turns messy business workflows into reliable, scalable systems.",
+    "I build practical software that helps teams expand, upgrade, and maintain the systems they rely on.",
   location: "Quezon City, Metro Manila",
   email: "wddiamada@gmail.com",
   phone: "0981 620 3802",
@@ -22,9 +22,9 @@ export const navLinks = [
 ] as const;
 
 export const heroStats = [
-  { value: "Cum Laude", label: "BSIT graduate, 1.64 GPA" },
-  { value: "10+ months", label: "Professional ERP delivery" },
-  { value: "3 shipped", label: "Production products" },
+  { value: "1.5+ years", label: "Professional software delivery" },
+  { value: "3 shipped", label: "Live products" },
+  { value: "Full-stack", label: "Web, mobile, APIs" },
 ] as const;
 
 export const skillGroups = [
@@ -48,7 +48,17 @@ export const skillGroups = [
   {
     title: "Backend & Data",
     description: "Services, pipelines and the data behind the screens.",
-    items: ["Python", "Django", "Node.js", "MySQL", "PostgreSQL", "PHP"],
+    items: [
+      "Python",
+      "Django",
+      "Node.js",
+      "MySQL",
+      "PostgreSQL",
+      "PHP",
+      "Docker",
+      "Redis",
+      "Kafka",
+    ],
   },
   {
     title: "ERP & Platforms",
@@ -68,26 +78,29 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: "Software Developer | Release Manager",
-    company: "EFS SystemCore",
-    period: "June 2025 — Present",
+    role: "Software Engineer",
+    company: "The Medical City",
+    period: "October 2026 — Present",
     summary:
-      "Digitized legacy business processes to improve cross-departmental data accuracy and operational transparency.",
+      "Hospital software maintained end to end — from the client-facing app to the APIs and servers behind it.",
     highlights: [
-      "Automated inventory and procurement modules, cutting manual data entry by roughly 40% and accelerating order fulfillment.",
-      "Built a utility workbench web system that automates common HR operations.",
-      "Shipped a mobile app for attendance, event and personal data management.",
+      "Maintain the hospital's enterprise cross-platform client-facing application.",
+      "Develop APIs essential for healthcare operations.",
+      "Manage servers and deploy code releases.",
     ],
     current: true,
   },
   {
-    role: "Odoo ERP Developer",
-    company: "Durong's Malunggay Pandesal",
-    period: "2025 — 2026 · 10 months",
+    role: "Software Developer | Release Manager",
+    company: "EFS SystemCore",
+    period: "June 2025 — September 2026",
     summary:
-      "Customized Odoo modules so daily operations follow standardized ERP workflows.",
+      "Digitized legacy business processes and ERP workflows to improve cross-departmental data accuracy and operational transparency.",
     highlights: [
-      "Translated business processes into Odoo-compatible flows for consistent execution and records.",
+      "Automated inventory and procurement modules, cutting manual data entry by roughly 40% and accelerating order fulfillment.",
+      "Built a utility workbench web system that automates common HR operations.",
+      "Shipped a mobile app for attendance, event and personal data management.",
+      "Translated business processes into Odoo-compatible flows so daily operations followed standardized ERP workflows.",
       "Centralized operational data and workflow handling to remove manual process friction.",
     ],
   },
@@ -114,13 +127,6 @@ export const experience: ExperienceEntry[] = [
   },
 ];
 
-export const education = {
-  school:
-    "University of Science and Technology of Southern Philippines — Oroquieta Campus",
-  degree: "B.S. in Information Technology",
-  detail: "Cum Laude · 1.64 GPA",
-};
-
 export const projects: ProjectType[] = [
   {
     name: "MABISA",
@@ -130,7 +136,6 @@ export const projects: ProjectType[] = [
       "Implemented document upload flows, role-based access and reporting features as part of the development team.",
     outcome:
       "Enabled structured submissions and streamlined reviewer validation across Aloran's 38 barangays.",
-    status: "Production",
     tech: ["HTML", "CSS", "Bootstrap", "JavaScript", "PHP", "MySQL"],
     previewUrls: projectPreviews["mabisa"],
     link: "https://mabisa-aloran.com",
@@ -144,7 +149,6 @@ export const projects: ProjectType[] = [
       "Built a visual block-based Android learning game with a companion web admin portal.",
     outcome:
       "Delivered an interactive platform that makes core programming concepts approachable for early learners.",
-    status: "Production",
     tech: ["Flutter", "Firebase"],
     previewUrls: projectPreviews["block-logic"],
     link: "https://block-logic.site",
@@ -158,7 +162,6 @@ export const projects: ProjectType[] = [
       "Developed an admin portal for managing tracker devices and organization-level setup.",
     outcome:
       "Improved visibility and control over device management workflows from a single web interface.",
-    status: "Production",
     tech: ["Flutter", "Firebase"],
     previewUrls: projectPreviews["marathon-tracker"],
     link: "https://marathon-tracking-device.web.app/",

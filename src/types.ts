@@ -9,7 +9,6 @@ export interface ProjectType {
   problem?: string;
   contribution?: string;
   outcome?: string;
-  status?: string;
 }
 
 export const contactSchema = z.object({

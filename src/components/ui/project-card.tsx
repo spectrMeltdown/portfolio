@@ -82,12 +82,6 @@ export function ProjectCard({
                   No preview available
                 </div>
               )}
-
-              {project.status ? (
-                <span className="absolute top-3 left-3 rounded-full border border-border/70 bg-background/85 px-2.5 py-1 font-mono text-[11px] tracking-wide backdrop-blur-sm">
-                  {project.status}
-                </span>
-              ) : null}
             </div>
           </div>
 
