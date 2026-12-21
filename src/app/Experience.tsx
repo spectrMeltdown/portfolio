@@ -1,49 +1,61 @@
-import { motion } from "motion/react";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { experience } from "@/content/portfolio";
 
-export default function Experience() {
+export function Experience() {
   return (
-    <div
+    <section
       id="experience"
-      className="my-10 rounded-2xl bg-gray-800 px-10 py-20 shadow-2xl md:px-20"
+      className="container-page scroll-mt-24 py-20 md:py-28"
     >
-      <motion.h2
-        className="mb-8 text-5xl font-bold"
-        initial={{ opacity: 0, y: 70 }}
-        transition={{ duration: 0.6 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        Experience
-      </motion.h2>
-      <motion.div
-        className="rounded-xl border border-gray-600 bg-gray-900/30 p-6"
-        initial={{ opacity: 0, y: 70 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-          <h3 className="text-2xl font-bold">Odoo ERP Developer</h3>
-          <p className="text-sm text-gray-300">2025-2026 (10 months)</p>
-        </div>
-        <p className="mb-4 text-lg font-semibold">
-          Durong&apos;s Malunggay Pandesal
-        </p>
-        <ul className="list-disc space-y-3 pl-5 text-gray-100">
-          <li>
-            Developed and customized Odoo ERP modules to align daily operations
-            with standardized ERP workflows.
-          </li>
-          <li>
-            Translated business processes into Odoo-compatible flows for better
-            consistency in execution and records.
-          </li>
-          <li>
-            Helped reduce manual process friction by centralizing operational
-            data and workflow handling in Odoo.
-          </li>
-        </ul>
-      </motion.div>
-    </div>
+      <SectionHeading
+        eyebrow="Experience"
+        title="Where the work happened."
+        description="Roles across enterprise systems, ERP customization and product development."
+      />
+
+      <ol className="mt-12 flex flex-col gap-4">
+        {experience.map((entry, index) => (
+          <Reveal
+            as="li"
+            key={`${entry.company}-${entry.period}`}
+            delay={index * 0.05}
+          >
+            <article className="relative rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/30 md:p-7">
+              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {entry.role}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-primary">
+                    {entry.company}
+                  </p>
+                </div>
+                <p className="font-mono text-xs tracking-wide whitespace-nowrap text-muted-foreground">
+                  {entry.period}
+                </p>
+              </div>
+
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {entry.summary}
+              </p>
+
+              {entry.highlights.length > 0 ? (
+                <ul className="mt-4 flex flex-col gap-2">
+                  {entry.highlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="relative pl-4 text-sm leading-relaxed text-muted-foreground before:absolute before:top-2 before:left-0 before:size-1.5 before:rounded-full before:bg-primary/70"
+                    >
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </article>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
   );
 }

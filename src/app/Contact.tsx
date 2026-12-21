@@ -1,26 +1,29 @@
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
+import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { Loader2, Send } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { sendEmail } from "@/utils";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { contactSchema, type ContactFormData } from "@/types";
-import { useState } from "react";
-import { toast } from "sonner";
-import { Loader2Icon } from "lucide-react";
-import {
-  faCheckCircle,
-  faXmarkCircle,
-} from "@fortawesome/free-regular-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { motion } from "motion/react";
+import { sendEmail } from "@/utils";
+import { profile, socials } from "@/content/portfolio";
 
-export default Contact;
-
-function Contact() {
+export function Contact() {
   const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -35,138 +38,153 @@ function Contact() {
     setIsLoading(true);
     const result = await sendEmail(values);
     if (result) {
-      toast("Email sent! I'll respond as soon as I can!", {
-        icon: <FontAwesomeIcon icon={faCheckCircle} color="green" />,
+      toast.success("Email sent — I'll respond as soon as I can.", {
+        description: "Thanks for reaching out.",
       });
+      form.reset();
     } else {
-      toast("Sorry, an unknown error occured..", {
-        icon: <FontAwesomeIcon icon={faXmarkCircle} color="red" />,
+      toast.error("Something went wrong while sending the email.", {
+        description: "Please try again, or email me directly.",
       });
     }
     setIsLoading(false);
   }
 
   return (
-    <div
-      className="my-20 flex flex-col justify-end gap-y-10 md:mt-40 md:mb-20"
+    <section
       id="contact"
+      className="container-page scroll-mt-24 py-20 md:py-28"
     >
-      <div className="ml-[-6.1rem] flex gap-y-3">
-        <motion.span
-          className="mr-5 origin-left text-primary"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-        >
-          {"_".repeat(23)}
-        </motion.span>
-        <motion.h2
-          className="text-2xl font-bold"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-        >
-          Contact
-        </motion.h2>
-      </div>
-      <div className="px-20 md:grid md:grid-cols-[50%_50%] md:py-20">
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="mb-[3rem] text-5xl font-bold">
-            Have a project?
-            <br className="mb-3" />
-            {"Let's Talk!"}
-          </h2>
-          <Button
-            className="hidden md:inline-block"
-            variant={isLoading ? "secondary" : "default"}
-            size="lg"
-            form="contactForm"
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <>
-                <Loader2Icon className="animate-spin" /> {"Please wait"}
-              </>
-            ) : (
-              "Submit"
-            )}
-          </Button>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-        >
+      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Contact"
+            title="Have a project in mind?"
+            description="Tell me what you are building and where the process breaks down. I usually reply within a day."
+          />
+
+          <Reveal delay={0.08}>
+            <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/50 p-5">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="group flex items-baseline justify-between gap-4"
+                >
+                  <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                    {social.label}
+                  </span>
+                  <span className="text-sm font-medium transition-colors group-hover:text-primary">
+                    {social.value}
+                  </span>
+                </a>
+              ))}
+              <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
+                <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                  Based in
+                </span>
+                <span className="text-sm font-medium">{profile.location}</span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal direction="left" delay={0.1}>
           <Form {...form}>
             <form
               id="contactForm"
               onSubmit={form.handleSubmit(onSubmit)}
-              className="flex flex-col gap-y-3"
+              className="flex flex-col gap-5 rounded-3xl border border-border bg-card/50 p-6 md:p-8"
+              noValidate
             >
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <Input placeholder="Name" {...field} />
-                    </FormControl>
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <Input placeholder="Email" {...field} />
-                    </FormControl>
-                  </FormItem>
-                )}
-              />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Name</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Your name"
+                          autoComplete="name"
+                          className="h-11 rounded-xl"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="you@company.com"
+                          autoComplete="email"
+                          className="h-11 rounded-xl"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               <FormField
                 control={form.control}
                 name="message"
                 render={({ field }) => (
                   <FormItem>
+                    <FormLabel>Message</FormLabel>
                     <FormControl>
                       <Textarea
-                        className="h-30 resize-none"
-                        placeholder="Message"
+                        placeholder="What are you building?"
+                        className="min-h-32 resize-y rounded-xl"
                         {...field}
                       />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
+
+              <div className="flex flex-wrap items-center gap-4">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isLoading}
+                  className="rounded-full"
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="animate-spin" aria-hidden />
+                      Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send aria-hidden />
+                      Send message
+                    </>
+                  )}
+                </Button>
+                <p className="text-xs text-muted-foreground">
+                  This form sends directly to my inbox — no third-party
+                  tracking.
+                </p>
+              </div>
             </form>
           </Form>
-          <Button
-            className="mt-10 inline-block md:hidden"
-            variant={isLoading ? "secondary" : "default"}
-            size="lg"
-            form="contactForm"
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <>
-                <Loader2Icon className="animate-spin" /> {"Please wait"}
-              </>
-            ) : (
-              "Submit"
-            )}
-          </Button>
-        </motion.div>
+        </Reveal>
       </div>
-    </div>
+    </section>
   );
 }

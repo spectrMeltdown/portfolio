@@ -1,16 +1,13 @@
-import BgGradient from "@/components/ui/gradient-bg";
-import BgParticles from "@/components/ui/particles";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
+import { Background } from "@/components/layout/background";
 
-export default function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
-      <BgGradient />
-      <BgParticles />
+      <Background />
       {children}
-      <Toaster theme="system" />
-      {/* <div>{children}</div> */}
+      <Toaster theme="system" position="bottom-right" richColors />
     </>
   );
 }

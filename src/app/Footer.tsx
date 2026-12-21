@@ -1,63 +1,44 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import {
-  faEnvelope,
-  type IconDefinition,
-} from "@fortawesome/free-regular-svg-icons";
-import clsx from "clsx";
-import { motion } from "motion/react";
+import { Github, Linkedin, Mail } from "lucide-react";
+import { profile, socials } from "@/content/portfolio";
 
-export default Footer;
+const icons = {
+  Email: Mail,
+  GitHub: Github,
+  LinkedIn: Linkedin,
+} as const;
 
-interface Link {
-  icon: IconDefinition;
-  link: string;
-  color: string;
-}
+export function Footer() {
+  const year = new Date().getFullYear();
 
-function Footer() {
-  const logos: Link[] = [
-    {
-      icon: faEnvelope,
-      link: "mailto:wddiamada@gmail.com",
-      color: "hover:text-green-200 hover:text-shadow-green-300",
-    },
-    {
-      icon: faGithub,
-      link: "https://github.com/spectrMeltdown",
-      color: "hover:text-gray-300 hover:text-shadow-gray-300",
-    },
-    {
-      icon: faLinkedin,
-      link: "https://www.linkedin.com/in/willow-diamada",
-      color: "hover:text-blue-300  hover:text-shadow-blue-300",
-    },
-  ];
   return (
-    <div className="mx-[-6.2rem] mb-[-3rem] flex justify-center bg-gray-700 py-[4rem] text-center align-middle">
-      <div className="flex flex-col gap-y-3">
-        <h2 className="text-4xl font-bold">Willow Diamada</h2>
-        <p>&copy; {"2025, all rights reserved."}</p>
-        <div className="flex justify-center gap-5">
-          {logos.map((v, i) => (
-            <a
-              target="_blank"
-              rel="noreferrer"
-              key={clsx(i, "link")}
-              href={v.link}
-            >
-              <motion.div initial={{ y: 0 }} whileHover={{ y: -5 }}>
-                <FontAwesomeIcon
-                  className={clsx("hover:text-shadow-2xs", v.color)}
-                  key={clsx(i, "icon")}
-                  icon={v.icon}
-                  size="3x"
-                />
-              </motion.div>
-            </a>
-          ))}
+    <footer className="mt-8 border-t border-border">
+      <div className="container-page flex flex-col items-center justify-between gap-6 py-10 md:flex-row">
+        <div className="flex flex-col items-center gap-1 md:items-start">
+          <p className="text-sm font-semibold">{profile.name}</p>
+          <p className="text-xs text-muted-foreground">
+            © {year} — Built from scratch, deployed on GitHub Pages.
+          </p>
         </div>
+
+        <ul className="flex items-center gap-2">
+          {socials.map((social) => {
+            const Icon = icons[social.label as keyof typeof icons] ?? Mail;
+            return (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  className="grid size-10 place-items-center rounded-full border border-border bg-card/60 transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  <Icon className="size-4" aria-hidden />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </div>
+    </footer>
   );
 }
