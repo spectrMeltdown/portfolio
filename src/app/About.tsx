@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { profile, skillGroups } from "@/content/portfolio";
+import { skillGroups } from "@/content/portfolio";
 
 export function About() {
   return (
@@ -35,24 +35,16 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="grid gap-4 rounded-2xl border border-border bg-card/50 p-5 sm:grid-cols-2">
-              <div>
-                <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-                  Based in
-                </p>
-                <p className="mt-1 text-sm font-medium">{profile.location}</p>
-              </div>
-              <div>
-                <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-                  Focus
-                </p>
-                <p className="mt-1 text-sm font-medium">
-                  Web, mobile and API development
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Expansion, upgrades and long-term maintenance
-                </p>
-              </div>
+            <div className="rounded-2xl border border-border bg-card/50 p-5">
+              <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                Focus
+              </p>
+              <p className="mt-1 text-sm font-medium">
+                Web, mobile and API development
+              </p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Expansion, upgrades and long-term maintenance
+              </p>
             </div>
           </Reveal>
         </div>

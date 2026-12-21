@@ -7,7 +7,7 @@ export const profile = {
   role: "Software Developer",
   tagline:
     "I build practical software that helps teams expand, upgrade, and maintain the systems they rely on.",
-  location: "Quezon City, Metro Manila",
+  location: "Pasig, Metro Manila",
   email: "wddiamada@gmail.com",
   phone: "0981 620 3802",
   availability: "Open to full-time and project-based work",
@@ -19,12 +19,6 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
-] as const;
-
-export const heroStats = [
-  { value: "1.5+ years", label: "Professional software delivery" },
-  { value: "3 shipped", label: "Live products" },
-  { value: "Full-stack", label: "Web, mobile, APIs" },
 ] as const;
 
 export const skillGroups = [
@@ -74,6 +68,25 @@ export interface ExperienceEntry {
   summary: string;
   highlights: string[];
   current?: boolean;
+  /** First month of the role, as `YYYY-MM`. */
+  start: string;
+  /** Last month of the role, as `YYYY-MM`. `null` means the role is current. */
+  end: string | null;
+  /** Number of products shipped while in this role. */
+  productsShipped: number;
+}
+
+/** Inclusive month count between two `YYYY-MM` values. */
+function monthsBetween(start: string, end: string): number {
+  const [startYear, startMonth] = start.split("-").map(Number);
+  const [endYear, endMonth] = end.split("-").map(Number);
+  return (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+}
+
+/** Current month as `YYYY-MM`, used for roles that are still ongoing. */
+function currentMonth(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
 
 export const experience: ExperienceEntry[] = [
@@ -89,6 +102,9 @@ export const experience: ExperienceEntry[] = [
       "Manage servers and deploy code releases.",
     ],
     current: true,
+    start: "2026-10",
+    end: null,
+    productsShipped: 2,
   },
   {
     role: "Software Developer | Release Manager",
@@ -103,6 +119,22 @@ export const experience: ExperienceEntry[] = [
       "Translated business processes into Odoo-compatible flows so daily operations followed standardized ERP workflows.",
       "Centralized operational data and workflow handling to remove manual process friction.",
     ],
+    start: "2025-06",
+    end: "2026-09",
+    productsShipped: 2,
+  },
+  {
+    role: "Software Engineer",
+    company: "Department of the Interior and Local Government",
+    period: "Jan 2025 — May 2025 · 5 mos",
+    summary:
+      "Built a web system for DILG - Aloran that digitalizes report submission from barangay secretaries and feedback provision for DILG staff.",
+    highlights: [
+      "Delivered a robust web system covering report submission from barangay secretaries and feedback provision for DILG staff and related persons.",
+    ],
+    start: "2025-01",
+    end: "2025-05",
+    productsShipped: 1,
   },
   {
     role: "Software Developer",
@@ -113,6 +145,9 @@ export const experience: ExperienceEntry[] = [
     highlights: [
       "Delivered a secure end-to-end data pipeline connecting hardware trackers to backend services.",
     ],
+    start: "2024-08",
+    end: "2024-12",
+    productsShipped: 1,
   },
   {
     role: "Software Developer",
@@ -124,8 +159,36 @@ export const experience: ExperienceEntry[] = [
       "Reached high-accuracy detection and classification of peso bills.",
       "Centralized auditing and device management into one application.",
     ],
+    start: "2024-05",
+    end: "2024-08",
+    productsShipped: 1,
   },
 ];
+
+/** Total months of experience, summing every role. */
+export const totalExperienceMonths = experience.reduce(
+  (total, entry) =>
+    total + monthsBetween(entry.start, entry.end ?? currentMonth()),
+  0,
+);
+
+/** Total number of products shipped across every role. */
+export const totalProductsShipped = experience.reduce(
+  (total, entry) => total + entry.productsShipped,
+  0,
+);
+
+export const heroStats = [
+  {
+    value: `${Math.floor(totalExperienceMonths / 12)}+ years`,
+    label: "Professional software delivery",
+  },
+  {
+    value: `${totalProductsShipped} shipped`,
+    label: "Live products",
+  },
+  { value: "Full-stack", label: "Web, mobile, APIs" },
+] as const;
 
 export const projects: ProjectType[] = [
   {
