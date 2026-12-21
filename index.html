@@ -2,7 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" /> -->
+    <script>
+      // Apply the stored theme before first paint to avoid a flash of the
+      // wrong palette. Mirrors the class strategy used by next-themes.
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)")
+            .matches;
+          var theme = stored || (prefersDark ? "dark" : "light");
+          if (theme === "system") {
+            theme = prefersDark ? "dark" : "light";
+          }
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -28,6 +46,8 @@
       content="Cum Laude BSIT graduate building practical web, mobile, and Odoo ERP solutions."
     />
     <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:url"
       content="https://github.com/spectrMeltdown/portfolio"
@@ -42,6 +62,16 @@
       content="Cum Laude BSIT graduate building practical web, mobile, and Odoo ERP solutions."
     />
     <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="theme-color"
+      content="#131722"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#fbfaf7"
+      media="(prefers-color-scheme: light)"
+    />
     <title>Willow Diamada | Portfolio</title>
   </head>
   <body>
