@@ -29,9 +29,11 @@ one.
 
 ## Features
 
-- Restrained [Three.js](https://threejs.org/) hero scene: a slowly rotating
-  polyhedron with orbital rings and a dust field, lazy-loaded so it never
-  blocks first paint
+- Full-bleed [Three.js](https://threejs.org/) hero: a faceted orb whose 20 faces
+  carry tech logos (React, TypeScript, Docker, Odoo, …). Hover a face to see it
+  dissolve into shards, click to pulse it, drag to spin and fling it. Lazy
+  loaded so it never blocks first paint, and replaced by a static gradient when
+  WebGL or motion is unavailable
 - Light and dark themes with a persisted toggle, applied before first paint to
   avoid a flash of the wrong palette
 - Animated elements using [Motion](https://motion.dev/) (`motion/react`)
@@ -56,6 +58,7 @@ one.
 - shadcn/ui + Radix UI
 - Motion
 - Three.js
+- simple-icons (tech logos on the hero orb)
 - next-themes (light/dark)
 - EmailJS
 - React Hook Form + Zod

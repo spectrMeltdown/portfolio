@@ -1,8 +1,12 @@
 import { motion, useReducedMotion, type MotionProps } from "motion/react";
-import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  FileText,
+  MousePointerClick,
+} from "lucide-react";
 import { heroStats, profile } from "@/content/portfolio";
 import { HeroCanvas } from "@/components/three/hero-canvas";
-import { cn } from "@/utils";
 import resume from "@/assets/Resume_Willow_Diamada.pdf";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -31,13 +35,16 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative container-page flex min-h-[92vh] items-center pt-28 pb-16 md:pt-32"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 md:pt-32"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-        <div className="flex flex-col items-start gap-6">
+      {/* Full-bleed canvas: the only boundary is the browser window. */}
+      <HeroCanvas className="absolute inset-0 z-0" />
+
+      <div className="pointer-events-none relative z-10 container-page w-full">
+        <div className="max-w-2xl">
           <motion.span
             {...fade(0.05)}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs text-muted-foreground"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur-sm"
           >
             <span className="relative flex size-2 bg-primary">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
@@ -46,7 +53,7 @@ export function Hero() {
             {profile.availability}
           </motion.span>
 
-          <div className="flex flex-col gap-4">
+          <div className="mt-6 flex flex-col gap-4">
             <motion.h1
               {...fade(0.12)}
               className="text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl md:text-6xl"
@@ -69,7 +76,7 @@ export function Hero() {
 
           <motion.div
             {...fade(0.36)}
-            className="flex flex-wrap items-center gap-3"
+            className="pointer-events-auto mt-8 flex flex-wrap items-center gap-3"
           >
             <a
               href="#projects"
@@ -81,7 +88,7 @@ export function Hero() {
             <button
               type="button"
               onClick={downloadResume}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-semibold transition-colors hover:border-primary/50"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-semibold backdrop-blur-sm transition-colors hover:border-primary/50"
             >
               <FileText className="size-4" aria-hidden />
               Download resume
@@ -90,7 +97,7 @@ export function Hero() {
 
           <motion.dl
             {...fade(0.44)}
-            className="grid w-full max-w-xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border sm:grid-cols-3"
+            className="mt-8 grid w-full max-w-xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-card/40 backdrop-blur-sm sm:grid-cols-3"
           >
             {heroStats.map((stat) => (
               <div key={stat.label} className="bg-card/60 px-4 py-4">
@@ -104,17 +111,15 @@ export function Hero() {
             ))}
           </motion.dl>
         </div>
-
-        <motion.div
-          {...fade(0.2)}
-          className={cn(
-            "relative mx-auto aspect-square w-full max-w-[30rem]",
-            "before:absolute before:inset-6 before:rounded-full before:border before:border-border/60",
-          )}
-        >
-          <HeroCanvas className="size-full" />
-        </motion.div>
       </div>
+
+      <motion.div
+        {...fade(0.5)}
+        className="pointer-events-none absolute right-6 bottom-24 hidden items-center gap-2 text-xs text-muted-foreground lg:flex"
+      >
+        <MousePointerClick className="size-3.5" aria-hidden />
+        Drag to spin · click to pulse · hold to stop
+      </motion.div>
 
       <motion.a
         {...fade(0.6)}
