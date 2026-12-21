@@ -1,8 +1,9 @@
 # Portfolio Website
 
-Personal portfolio website of **Willow Diamada** — a Cum Laude BSIT graduate and
-ERP-focused software developer. It presents an overview of my skills,
-experience, and projects, with live demos and an email contact form.
+Personal portfolio website of **Willow Diamada** — a software developer building
+web, mobile, and API systems that help teams expand, upgrade, and maintain the
+software they rely on. It presents an overview of my skills, experience, and
+projects, with live demos and an email contact form.
 
 Live site: `https://spectrMeltdown.github.io/portfolio/`
 Repository: `https://github.com/spectrMeltdown/portfolio`
