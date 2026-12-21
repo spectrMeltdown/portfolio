@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { Background } from "@/components/layout/background";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -7,7 +7,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <>
       <Background />
       {children}
-      <Toaster theme="system" position="bottom-right" richColors />
+      <Toaster position="bottom-right" richColors />
     </>
   );
 }
