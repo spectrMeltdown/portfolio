@@ -2,7 +2,7 @@
 
 Open work for this repository. Finished items move to `docs/backlog-archive.md`.
 
-Last reviewed: 2026-12-21
+Last reviewed: 2026-12-22
 
 ## BL-004 — Audit remaining screens for light-theme contrast
 
