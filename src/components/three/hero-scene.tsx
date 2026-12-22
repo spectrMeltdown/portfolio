@@ -16,8 +16,6 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
-  Points,
-  PointsMaterial,
   Raycaster,
   Scene,
   SRGBColorSpace,
@@ -51,9 +49,19 @@ const FACE_APEX = { x: 0.5, y: 0.95 };
 const FACE_LEFT = { x: 0.04, y: 0.153 };
 const FACE_RIGHT = { x: 0.96, y: 0.153 };
 
-const SHARDS_PER_FACE = 26;
 const CAMERA_DISTANCE = 4.6;
 const CORE_RADIUS = 0.86;
+
+/** How far a hovered face slides out of the orb, in world units. */
+const HOVER_LIFT = 0.13;
+/** How much a hovered face grows, relative to its resting size. */
+const HOVER_SCALE = 0.04;
+/** Warmth and brightness added to a hovered face. */
+const HOVER_GLOW = 0.3;
+const HOVER_GLOW_WARM = 0.16;
+const HOVER_GLOW_COOL = 0.06;
+/** Rate at which a face eases towards its protrusion target. */
+const HOVER_EASE = 12;
 
 const DRAG_SENSITIVITY = 0.006;
 const FLING_DAMPING = 1.6;
@@ -64,13 +72,11 @@ const TAP_MAX_DISTANCE = 7;
 interface Face {
   mesh: Mesh;
   material: MeshBasicMaterial;
-  shards: Points;
-  shardMaterial: PointsMaterial;
-  shardPositions: Float32Array;
-  shardDirections: Float32Array;
   normal: Vector3;
   logo: TechLogo;
-  dissolve: number;
+  /** Current protrusion: 0 = flush with the orb, 1 = fully bulged out. */
+  bulge: number;
+  /** Protrusion the face is easing towards. */
   target: number;
 }
 
@@ -216,7 +222,7 @@ function buildFaces(logos: TechLogo[], atlas: CanvasTexture): Face[] {
       .add(vertices[1])
       .add(vertices[2])
       .multiplyScalar(1 / 3);
-    // Outward normal, used to push shards away from the orb.
+    // Outward normal, used to push the face out of the orb on hover.
     const normal = new Vector3()
       .crossVectors(
         vertices[1].clone().sub(vertices[0]),
@@ -283,74 +289,17 @@ function buildFaces(logos: TechLogo[], atlas: CanvasTexture): Face[] {
 
     const material = new MeshBasicMaterial({
       map: atlas,
-      transparent: true,
       side: FrontSide,
-      depthWrite: false,
     });
     const mesh = new Mesh(geometry, material);
     mesh.renderOrder = 1;
 
-    // Shards sampled inside the face, used for the dissolve animation.
-    const shardPositions = new Float32Array(SHARDS_PER_FACE * 3);
-    const shardDirections = new Float32Array(SHARDS_PER_FACE * 3);
-    for (let i = 0; i < SHARDS_PER_FACE; i++) {
-      const r1 = Math.random();
-      const r2 = Math.random();
-      const w0 = 1 - Math.sqrt(r1);
-      const w1 = Math.sqrt(r1) * (1 - r2);
-      const w2 = Math.sqrt(r1) * r2;
-      const point = vertices[0]
-        .clone()
-        .multiplyScalar(w0)
-        .add(vertices[1].clone().multiplyScalar(w1))
-        .add(vertices[2].clone().multiplyScalar(w2))
-        .lerp(centroid, 0.015)
-        .addScaledVector(normal, 0.014);
-
-      shardPositions[i * 3] = point.x;
-      shardPositions[i * 3 + 1] = point.y;
-      shardPositions[i * 3 + 2] = point.z;
-
-      const direction = new Vector3(
-        Math.random() - 0.5,
-        Math.random() - 0.5,
-        Math.random() - 0.5,
-      )
-        .normalize()
-        .addScaledVector(normal, 0.55)
-        .normalize();
-      shardDirections[i * 3] = direction.x;
-      shardDirections[i * 3 + 1] = direction.y;
-      shardDirections[i * 3 + 2] = direction.z;
-    }
-
-    const shardGeometry = new BufferGeometry();
-    shardGeometry.setAttribute(
-      "position",
-      new BufferAttribute(shardPositions.slice(), 3),
-    );
-    const shardMaterial = new PointsMaterial({
-      color: new Color(logos[index].color),
-      size: 0.03,
-      sizeAttenuation: true,
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-      blending: AdditiveBlending,
-    });
-    const shards = new Points(shardGeometry, shardMaterial);
-    shards.renderOrder = 2;
-
     faces.push({
       mesh,
       material,
-      shards,
-      shardMaterial,
-      shardPositions,
-      shardDirections,
       normal,
       logo: logos[index],
-      dissolve: 0,
+      bulge: 0,
       target: 0,
     });
   }
@@ -361,8 +310,9 @@ function buildFaces(logos: TechLogo[], atlas: CanvasTexture): Face[] {
 /**
  * Interactive hero orb: a faceted polyhedron whose faces carry tech logos.
  *
- * Plain Three.js on purpose — the scene is static after mount, so a manual
- * render loop keeps the bundle small and the frame budget predictable.
+ * Plain Three.js on purpose — the scene is built once and then only updated
+ * in place, so a manual render loop keeps the bundle small and the frame
+ * budget predictable.
  */
 export default function HeroScene({
   accent,
@@ -433,7 +383,6 @@ export default function HeroScene({
     const faces = buildFaces(techLogos, atlas);
     faces.forEach((face) => {
       orb.add(face.mesh);
-      orb.add(face.shards);
     });
     const faceByMesh = new Map<Mesh, Face>();
     faces.forEach((face) => faceByMesh.set(face.mesh, face));
@@ -676,42 +625,23 @@ export default function HeroScene({
         setHovered(pickFace());
       }
 
-      // Dissolve animation.
+      // Hover protrusion: the pointed-at face slides out of the orb, grows
+      // slightly and warms up, so it reads as a bulge rather than a hole.
       faces.forEach((face) => {
-        face.dissolve = MathUtils.lerp(
-          face.dissolve,
-          face.target,
-          Math.min(1, delta * 7),
-        );
-        const amount = face.dissolve;
-        face.material.opacity = 1 - amount * 0.92;
+        face.bulge = MathUtils.damp(face.bulge, face.target, HOVER_EASE, delta);
+        const amount = face.bulge;
 
-        const attribute = face.shards.geometry.getAttribute(
-          "position",
-        ) as BufferAttribute;
-        const array = attribute.array as Float32Array;
-        for (let i = 0; i < SHARDS_PER_FACE; i++) {
-          const spread = amount * 0.55;
-          const drift = Math.sin(clock.elapsed * 2 + i) * amount * 0.05;
-          array[i * 3] =
-            face.shardPositions[i * 3] +
-            face.shardDirections[i * 3] * spread +
-            drift;
-          array[i * 3 + 1] =
-            face.shardPositions[i * 3 + 1] +
-            face.shardDirections[i * 3 + 1] * spread;
-          array[i * 3 + 2] =
-            face.shardPositions[i * 3 + 2] +
-            face.shardDirections[i * 3 + 2] * spread;
-        }
-        attribute.needsUpdate = true;
-        face.shardMaterial.opacity =
-          Math.sin(Math.min(1, amount) * Math.PI) * 0.85;
-
-        // Click pulse pushes the faces outward along their normals.
+        // The click pulse pushes every face outward along its normal.
         const push = pulse > 0 ? Math.sin(pulse * Math.PI) * 0.22 : 0;
-        face.mesh.position.copy(face.normal).multiplyScalar(push);
-        face.shards.position.copy(face.mesh.position);
+        face.mesh.position
+          .copy(face.normal)
+          .multiplyScalar(amount * HOVER_LIFT + push);
+        face.mesh.scale.setScalar(1 + amount * HOVER_SCALE);
+        face.material.color.setRGB(
+          1 + amount * HOVER_GLOW,
+          1 + amount * HOVER_GLOW_WARM,
+          1 + amount * HOVER_GLOW_COOL,
+        );
       });
 
       // Pulse decay.
@@ -758,8 +688,6 @@ export default function HeroScene({
       faces.forEach((face) => {
         face.mesh.geometry.dispose();
         face.material.dispose();
-        face.shards.geometry.dispose();
-        face.shardMaterial.dispose();
       });
       coreGeometry.dispose();
       coreMaterial.dispose();
