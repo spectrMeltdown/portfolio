@@ -76,7 +76,11 @@ export function About() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <Badge key={item} tone="outline">
+                    <Badge
+                      key={item}
+                      tone="outline"
+                      className="cursor-default transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out hover:border-primary/50 hover:bg-primary/10 hover:text-primary hover:shadow-[0_8px_20px_-10px_var(--primary)] motion-safe:hover:-translate-y-0.5"
+                    >
                       {item}
                     </Badge>
                   ))}
