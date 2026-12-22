@@ -27,10 +27,10 @@ export function Hero() {
     reduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay, ease: EASE },
-        };
+        initial: { opacity: 0, y: 18 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.7, delay, ease: EASE },
+      };
 
   return (
     <section
@@ -112,13 +112,6 @@ export function Hero() {
           </motion.dl>
         </div>
       </div>
-
-      <motion.div
-        {...fade(0.5)}
-        className="pointer-events-none absolute right-6 bottom-24 hidden items-center gap-2 text-xs text-muted-foreground lg:flex"
-      >
-        <MousePointerClick className="size-3.5" aria-hidden />
-      </motion.div>
 
       <motion.a
         {...fade(0.6)}
