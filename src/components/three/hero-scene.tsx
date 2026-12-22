@@ -62,6 +62,8 @@ const HOVER_GLOW_WARM = 0.16;
 const HOVER_GLOW_COOL = 0.06;
 /** Rate at which a face eases towards its protrusion target. */
 const HOVER_EASE = 12;
+/** Rate at which the scene colours ease towards a new palette. */
+const THEME_EASE = 8;
 
 const DRAG_SENSITIVITY = 0.006;
 const FLING_DAMPING = 1.6;
@@ -323,9 +325,14 @@ export default function HeroScene({
   const containerRef = useRef<HTMLDivElement>(null);
   const techChangeRef = useRef(onTechChange);
   const pointerMoveRef = useRef(onPointerMove);
+  const themeRef = useRef({ accent, muted });
+  const applyThemeRef = useRef<
+    ((nextAccent: string, nextMuted: string) => void) | null
+  >(null);
 
   techChangeRef.current = onTechChange;
   pointerMoveRef.current = onPointerMove;
+  themeRef.current = { accent, muted };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -345,8 +352,17 @@ export default function HeroScene({
     renderer.domElement.style.touchAction = "pan-y";
     container.appendChild(renderer.domElement);
 
-    const accentColor = new Color(accent);
-    const mutedColor = new Color(muted);
+    const accentTarget = new Color(themeRef.current.accent);
+    const mutedTarget = new Color(themeRef.current.muted);
+    const accentColor = accentTarget.clone();
+    const mutedColor = mutedTarget.clone();
+
+    // A theme switch only moves the colour targets; the scene itself stays
+    // alive, so the orb keeps its rotation, hover and pulse state.
+    applyThemeRef.current = (nextAccent: string, nextMuted: string) => {
+      accentTarget.set(nextAccent);
+      mutedTarget.set(nextMuted);
+    };
 
     scene.add(new DirectionalLight(0xffffff, 1.1));
     const fill = new DirectionalLight(mutedColor, 0.7);
@@ -664,6 +680,17 @@ export default function HeroScene({
       ringB.rotation.y += delta * 0.16;
       ringB.rotation.z += delta * 0.1;
 
+      // Palette easing: the colours drift towards their targets, so a theme
+      // switch fades across instead of snapping to a new hue.
+      const themeBlend = 1 - Math.exp(-delta * THEME_EASE);
+      accentColor.lerp(accentTarget, themeBlend);
+      mutedColor.lerp(mutedTarget, themeBlend);
+      coreMaterial.emissive.copy(accentColor);
+      ringMaterialA.color.copy(accentColor);
+      ringMaterialB.color.copy(accentColor);
+      waveMaterial.color.copy(accentColor);
+      fill.color.copy(mutedColor);
+
       renderer.render(scene, camera);
     };
     frame = requestAnimationFrame(tick);
@@ -700,7 +727,15 @@ export default function HeroScene({
       atlas.dispose();
       renderer.dispose();
       renderer.domElement.remove();
+      applyThemeRef.current = null;
     };
+    // The scene is built once: a theme change moves the colour targets
+    // instead of tearing the orb down and rebuilding it.
+  }, []);
+
+  // A palette change only retargets the colours; the scene keeps its state.
+  useEffect(() => {
+    applyThemeRef.current?.(accent, muted);
   }, [accent, muted]);
 
   return <div ref={containerRef} className="size-full" aria-hidden="true" />;

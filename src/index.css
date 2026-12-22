@@ -52,6 +52,207 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Theme colours are registered so they can be transitioned. Without this,
+   switching palettes swaps every colour in one frame; with it, the whole
+   page fades from the light palette to the dark one. */
+@property --background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.985 0.003 95);
+}
+
+@property --foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.22 0.017 265);
+}
+
+@property --card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(1 0 0);
+}
+
+@property --card-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.22 0.017 265);
+}
+
+@property --popover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(1 0 0);
+}
+
+@property --popover-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.22 0.017 265);
+}
+
+@property --primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.55 0.115 45);
+}
+
+@property --primary-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.99 0.005 95);
+}
+
+@property --secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.955 0.005 95);
+}
+
+@property --secondary-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.28 0.02 265);
+}
+
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.955 0.005 95);
+}
+
+@property --muted-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.5 0.017 265);
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.94 0.015 75);
+}
+
+@property --accent-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.32 0.06 45);
+}
+
+@property --destructive {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.577 0.245 27.325);
+}
+
+@property --border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.9 0.008 90);
+}
+
+@property --input {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.9 0.008 90);
+}
+
+@property --ring {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.55 0.115 45);
+}
+
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.968 0.004 95);
+}
+
+@property --surface-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.28 0.02 265);
+}
+
+@property --chart-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.646 0.222 41.116);
+}
+
+@property --chart-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.6 0.118 184.704);
+}
+
+@property --chart-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.398 0.07 227.392);
+}
+
+@property --chart-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.828 0.189 84.429);
+}
+
+@property --chart-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.769 0.188 70.08);
+}
+
+@property --sidebar {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.975 0.004 95);
+}
+
+@property --sidebar-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.22 0.017 265);
+}
+
+@property --sidebar-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.55 0.115 45);
+}
+
+@property --sidebar-primary-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.99 0.005 95);
+}
+
+@property --sidebar-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.94 0.015 75);
+}
+
+@property --sidebar-accent-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.32 0.06 45);
+}
+
+@property --sidebar-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.9 0.008 90);
+}
+
+@property --sidebar-ring {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.55 0.115 45);
+}
+
 /* Light theme: warm paper with deep ink text and a copper accent. */
 :root {
   --radius: 0.75rem;
@@ -148,6 +349,25 @@
   --sidebar-accent-foreground: oklch(0.88 0.09 68);
   --sidebar-border: oklch(0.31 0.018 265);
   --sidebar-ring: oklch(0.78 0.115 62);
+}
+
+/* The palette variables live on the root element, so transitioning them
+   fades every surface that reads from them — including gradients and
+   color-mix() values — instead of snapping the page to the new theme. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition-property:
+      --background, --foreground, --card, --card-foreground, --popover,
+      --popover-foreground, --primary, --primary-foreground, --secondary,
+      --secondary-foreground, --muted, --muted-foreground, --accent,
+      --accent-foreground, --destructive, --border, --input, --ring,
+      --surface, --surface-foreground, --chart-1, --chart-2, --chart-3,
+      --chart-4, --chart-5, --sidebar, --sidebar-foreground,
+      --sidebar-primary, --sidebar-primary-foreground, --sidebar-accent,
+      --sidebar-accent-foreground, --sidebar-border, --sidebar-ring;
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @layer base {

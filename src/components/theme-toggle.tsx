@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/utils";
 
@@ -25,11 +26,24 @@ export function ThemeToggle({ className }: { className?: string }) {
         className,
       )}
     >
-      {mounted && isDark ? (
-        <Sun className="size-4" aria-hidden />
-      ) : (
-        <Moon className="size-4" aria-hidden />
-      )}
+      <span className="relative inline-flex size-4 items-center justify-center">
+        <AnimatePresence initial={false}>
+          <motion.span
+            key={mounted && isDark ? "sun" : "moon"}
+            initial={{ opacity: 0, rotate: -70, scale: 0.75 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, rotate: 70, scale: 0.75 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 inline-flex items-center justify-center"
+          >
+            {mounted && isDark ? (
+              <Sun className="size-4" aria-hidden />
+            ) : (
+              <Moon className="size-4" aria-hidden />
+            )}
+          </motion.span>
+        </AnimatePresence>
+      </span>
     </button>
   );
 }
