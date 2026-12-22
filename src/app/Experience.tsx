@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { experience } from "@/content/portfolio";
+import { experience, formatPeriod } from "@/content/portfolio";
 
 const PREVIEW_COUNT = 3;
 
@@ -32,7 +32,7 @@ export function Experience() {
           return (
             <Reveal
               as="li"
-              key={`${entry.company}-${entry.period}`}
+              key={`${entry.company}-${entry.start}`}
               delay={index * 0.05}
               className="relative"
             >
@@ -47,7 +47,7 @@ export function Experience() {
                     </p>
                   </div>
                   <p className="font-mono text-xs tracking-wide whitespace-nowrap text-muted-foreground">
-                    {entry.period}
+                    {formatPeriod(entry.start, entry.end)}
                   </p>
                 </div>
 

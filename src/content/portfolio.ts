@@ -64,7 +64,6 @@ export const skillGroups = [
 export interface ExperienceEntry {
   role: string;
   company: string;
-  period: string;
   summary: string;
   highlights: string[];
   current?: boolean;
@@ -74,6 +73,36 @@ export interface ExperienceEntry {
   end: string | null;
   /** Number of products shipped while in this role. */
   productsShipped: number;
+}
+
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+/** Formats a `YYYY-MM` value as `Month YYYY`. */
+function formatMonth(value: string): string {
+  const [year, month] = value.split("-");
+  return `${MONTH_NAMES[Number(month) - 1]} ${year}`;
+}
+
+/**
+ * Formats a role's period as `Month YYYY - Month YYYY`.
+ *
+ * A `null` end means the role is current, so it reads `Month YYYY - Present`.
+ */
+export function formatPeriod(start: string, end: string | null): string {
+  return `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`;
 }
 
 /** Inclusive month count between two `YYYY-MM` values. */
@@ -93,7 +122,6 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Engineer",
     company: "The Medical City",
-    period: "October 2026 — Present",
     summary:
       "Hospital software maintained end to end — from the client-facing app to the APIs and servers behind it.",
     highlights: [
@@ -109,7 +137,6 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Developer | Release Manager",
     company: "EFS SystemCore",
-    period: "June 2025 — September 2026",
     summary:
       "Digitized legacy business processes and ERP workflows to improve cross-departmental data accuracy and operational transparency.",
     highlights: [
@@ -126,7 +153,6 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Engineer",
     company: "Department of the Interior and Local Government",
-    period: "Jan 2025 — May 2025 · 5 mos",
     summary:
       "Built a web system for DILG - Aloran that digitalizes report submission from barangay secretaries and feedback provision for DILG staff.",
     highlights: [
@@ -139,7 +165,6 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Developer",
     company: "Marathon Tracking System (Project-based)",
-    period: "Aug 2024 — Dec 2024",
     summary:
       "Built an administrative dashboard with a real-time monitoring interface for concurrent device trackers.",
     highlights: [
@@ -152,7 +177,6 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Developer",
     company: "E-Wallet Kiosk System (Project-based)",
-    period: "May 2024 — Aug 2024",
     summary:
       "Built a computer-vision currency recognition system trained on Philippine Peso denominations.",
     highlights: [
