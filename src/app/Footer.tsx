@@ -16,7 +16,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-1 md:items-start">
           <p className="text-sm font-semibold">{profile.name}</p>
           <p className="text-xs text-muted-foreground">
-            © {year} — Built from scratch, deployed on GitHub Pages.
+            © {year}
           </p>
         </div>
 
