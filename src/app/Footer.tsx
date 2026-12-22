@@ -15,9 +15,7 @@ export function Footer() {
       <div className="container-page flex flex-col items-center justify-between gap-6 py-10 md:flex-row">
         <div className="flex flex-col items-center gap-1 md:items-start">
           <p className="text-sm font-semibold">{profile.name}</p>
-          <p className="text-xs text-muted-foreground">
-            © {year}
-          </p>
+          <p className="text-xs text-muted-foreground">© {year}</p>
         </div>
 
         <ul className="flex items-center gap-2">

@@ -27,10 +27,10 @@ export function Hero() {
     reduceMotion
       ? {}
       : {
-        initial: { opacity: 0, y: 18 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.7, delay, ease: EASE },
-      };
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: EASE },
+        };
 
   return (
     <section
