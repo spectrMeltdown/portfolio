@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Github, Maximize2 } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import type { ProjectType } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -163,7 +163,8 @@ export function ProjectCard({
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent
           showCloseButton
-          className="max-w-4xl gap-3 border-border bg-background/98 p-4 backdrop-blur-xl"
+          closeButtonClassName="top-4 right-4 rounded-full bg-background/90 p-2 text-foreground opacity-100 shadow-md hover:bg-background"
+          className="top-0 left-0 h-dvh w-screen max-w-none translate-x-0 translate-y-0 grid-cols-1 place-items-center gap-0 rounded-none border-0 bg-background/95 p-4 backdrop-blur-xl sm:max-w-none"
         >
           <DialogHeader className="sr-only">
             <DialogTitle>{project.name} preview</DialogTitle>
@@ -175,13 +176,9 @@ export function ProjectCard({
             <img
               src={activeImage}
               alt={`${project.name} enlarged preview`}
-              className="max-h-[75vh] w-full rounded-xl object-contain"
+              className="size-full min-h-0 rounded-xl object-contain"
             />
           ) : null}
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Maximize2 className="size-3.5" aria-hidden />
-            Click the arrows on the card to browse the remaining screenshots.
-          </p>
         </DialogContent>
       </Dialog>
     </Reveal>
