@@ -1,10 +1,5 @@
 import { motion, useReducedMotion, type MotionProps } from "motion/react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  FileText,
-  MousePointerClick,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import { heroStats, profile } from "@/content/portfolio";
 import { HeroCanvas } from "@/components/three/hero-canvas";
 import resume from "@/assets/Resume_Willow_Diamada.pdf";
@@ -27,10 +22,10 @@ export function Hero() {
     reduceMotion
       ? {}
       : {
-        initial: { opacity: 0, y: 18 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.7, delay, ease: EASE },
-      };
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: EASE },
+        };
 
   return (
     <section
