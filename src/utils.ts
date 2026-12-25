@@ -7,24 +7,37 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const projectPreviews = getProjPreviews();
+/** Converts a project name into its screenshot folder name. */
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
-function getProjPreviews(): Record<string, string[]> {
-  const previews = import.meta.glob<{ default: string }>(
+const projectPreviews = (() => {
+  const modules = import.meta.glob<{ default: string }>(
     "@/assets/projects/**/*.{png,jpg,jpeg,webp}",
     { eager: true },
   );
-  const result: Record<string, string[]> = {};
+  const previews: Record<string, string[]> = {};
 
-  Object.entries(previews).forEach(([path, mod]) => {
-    const parts = path.split("/");
-    const folder = parts[parts.length - 2]; //parent folder of the file
+  Object.entries(modules)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([path, mod]) => {
+      const parts = path.split("/");
+      const folder = slugify(parts[parts.length - 2]);
 
-    if (!result[folder]) result[folder] = [];
-    result[folder].push(mod.default);
-  });
+      if (!previews[folder]) previews[folder] = [];
+      previews[folder].push(mod.default);
+    });
 
-  return result;
+  return previews;
+})();
+
+/** Returns screenshot URLs from the folder matching the project name. */
+export function getProjectPreviews(name: string): string[] {
+  return projectPreviews[slugify(name)] ?? [];
 }
 
 export async function sendEmail(email: ContactFormData): Promise<boolean> {

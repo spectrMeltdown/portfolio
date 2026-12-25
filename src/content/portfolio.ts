@@ -1,5 +1,4 @@
 import type { ProjectType } from "@/types";
-import { projectPreviews } from "@/utils";
 
 export const profile = {
   name: "Willow Diamada",
@@ -224,7 +223,6 @@ export const projects: ProjectType[] = [
     outcome:
       "Enabled structured submissions and streamlined reviewer validation across Aloran's 38 barangays.",
     tech: ["HTML", "CSS", "Bootstrap", "JavaScript", "PHP", "MySQL"],
-    previewUrls: projectPreviews["mabisa"],
     link: "https://mabisa-aloran.com",
     ghLink: "https://github.com/spectrMeltdown/mabisa2.0",
   },
@@ -237,7 +235,6 @@ export const projects: ProjectType[] = [
     outcome:
       "Delivered an interactive platform that makes core programming concepts approachable for early learners.",
     tech: ["Flutter", "Firebase"],
-    previewUrls: projectPreviews["block-logic"],
     link: "https://block-logic.site",
     ghLink: "",
   },
@@ -250,7 +247,6 @@ export const projects: ProjectType[] = [
     outcome:
       "Improved visibility and control over device management workflows from a single web interface.",
     tech: ["Flutter", "Firebase"],
-    previewUrls: projectPreviews["marathon-tracker"],
     link: "https://marathon-tracking-device.web.app/",
     ghLink: "",
   },

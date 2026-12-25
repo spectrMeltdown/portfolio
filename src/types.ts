@@ -3,7 +3,6 @@ import z from "zod";
 export interface ProjectType {
   name: string;
   tech: string[];
-  previewUrls: string[];
   link?: string;
   ghLink?: string;
   problem?: string;

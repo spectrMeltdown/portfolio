@@ -18,7 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/utils";
+import { cn, getProjectPreviews } from "@/utils";
 
 export function ProjectCard({
   project,
@@ -31,6 +31,7 @@ export function ProjectCard({
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const isEven = index % 2 === 0;
+  const previewUrls = getProjectPreviews(project.name);
 
   return (
     <Reveal as="article" delay={index * 0.05} className="scroll-mt-24">
@@ -43,10 +44,10 @@ export function ProjectCard({
             )}
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30">
-              {project.previewUrls.length > 0 ? (
+              {previewUrls.length > 0 ? (
                 <Carousel opts={{ loop: true }} className="size-full">
                   <CarouselContent className="-ml-0 size-full">
-                    {project.previewUrls.map((url, i) => (
+                    {previewUrls.map((url, i) => (
                       <CarouselItem
                         key={`${url}-${i}`}
                         className="size-full pl-0"
@@ -70,7 +71,7 @@ export function ProjectCard({
                       </CarouselItem>
                     ))}
                   </CarouselContent>
-                  {project.previewUrls.length > 1 ? (
+                  {previewUrls.length > 1 ? (
                     <>
                       <CarouselPrevious className="absolute top-1/2 left-3 size-9 -translate-y-1/2 border-border/70 bg-background/85 backdrop-blur-sm hover:bg-background" />
                       <CarouselNext className="absolute top-1/2 right-3 size-9 -translate-y-1/2 border-border/70 bg-background/85 backdrop-blur-sm hover:bg-background" />
