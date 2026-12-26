@@ -64,19 +64,19 @@ export function Contact() {
           />
 
           <Reveal delay={0.08}>
-            <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/50 p-5">
+            <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/50 p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_16px_40px_-24px_var(--primary)]">
               {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target={social.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  className="group flex items-baseline justify-between gap-4"
+                  className="group -mx-2 flex items-baseline justify-between gap-4 rounded-lg px-2 py-1 transition-colors hover:bg-secondary/60"
                 >
-                  <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                  <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
                     {social.label}
                   </span>
-                  <span className="text-sm font-medium transition-colors group-hover:text-primary">
+                  <span className="relative text-sm font-medium transition-colors group-hover:text-primary after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 group-hover:after:scale-x-100">
                     {social.value}
                   </span>
                 </a>
@@ -96,7 +96,7 @@ export function Contact() {
             <form
               id="contactForm"
               onSubmit={form.handleSubmit(onSubmit)}
-              className="flex flex-col gap-5 rounded-3xl border border-border bg-card/50 p-6 md:p-8"
+              className="flex flex-col gap-5 rounded-3xl border border-border bg-card/50 p-6 transition-[border-color,box-shadow] duration-300 focus-within:border-primary/30 focus-within:shadow-[0_20px_50px_-30px_var(--primary)] md:p-8"
               noValidate
             >
               <div className="grid gap-5 sm:grid-cols-2">
@@ -162,7 +162,7 @@ export function Contact() {
                   type="submit"
                   size="lg"
                   disabled={isLoading}
-                  className="rounded-full"
+                  className="group rounded-full transition-transform hover:-translate-y-0.5"
                 >
                   {isLoading ? (
                     <>
@@ -171,7 +171,10 @@ export function Contact() {
                     </>
                   ) : (
                     <>
-                      <Send aria-hidden />
+                      <Send
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
                       Send message
                     </>
                   )}
