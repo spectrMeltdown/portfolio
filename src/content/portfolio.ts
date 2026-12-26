@@ -70,8 +70,8 @@ export interface ExperienceEntry {
   start: string;
   /** Last month of the role, as `YYYY-MM`. `null` means the role is current. */
   end: string | null;
-  /** Number of products shipped while in this role. */
-  productsShipped: number;
+  /** Number of products shipped or maintained while in this role. */
+  productCount: number;
 }
 
 const MONTH_NAMES = [
@@ -131,7 +131,7 @@ export const experience: ExperienceEntry[] = [
     current: true,
     start: "2026-10",
     end: null,
-    productsShipped: 2,
+    productCount: 2,
   },
   {
     role: "Software Developer | Release Manager",
@@ -147,7 +147,7 @@ export const experience: ExperienceEntry[] = [
     ],
     start: "2025-06",
     end: "2026-09",
-    productsShipped: 2,
+    productCount: 2,
   },
   {
     role: "Software Engineer",
@@ -159,7 +159,7 @@ export const experience: ExperienceEntry[] = [
     ],
     start: "2025-01",
     end: "2025-05",
-    productsShipped: 1,
+    productCount: 1,
   },
   {
     role: "Software Developer",
@@ -171,7 +171,7 @@ export const experience: ExperienceEntry[] = [
     ],
     start: "2024-08",
     end: "2024-12",
-    productsShipped: 1,
+    productCount: 1,
   },
   {
     role: "Software Developer",
@@ -184,7 +184,7 @@ export const experience: ExperienceEntry[] = [
     ],
     start: "2024-05",
     end: "2024-08",
-    productsShipped: 1,
+    productCount: 1,
   },
 ];
 
@@ -195,9 +195,9 @@ export const totalExperienceMonths = experience.reduce(
   0,
 );
 
-/** Total number of products shipped across every role. */
-export const totalProductsShipped = experience.reduce(
-  (total, entry) => total + entry.productsShipped,
+/** Total number of products shipped or maintained across every role. */
+export const totalProducts = experience.reduce(
+  (total, entry) => total + entry.productCount,
   0,
 );
 
@@ -207,8 +207,8 @@ export const heroStats = [
     label: "Professional software delivery",
   },
   {
-    value: `${totalProductsShipped} shipped`,
-    label: "Live products",
+    value: `${totalProducts} products`,
+    label: "Shipped or maintained",
   },
   { value: "Full-stack", label: "Web, mobile, APIs" },
 ] as const;
