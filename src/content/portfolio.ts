@@ -9,7 +9,7 @@ export const profile = {
   location: "Pasig, Metro Manila",
   email: "wddiamada@gmail.com",
   phone: "0981 620 3802",
-  availability: "Open to full-time and project-based work",
+  availability: "Open to part-time and project-based work",
 } as const;
 
 export const navLinks = [
