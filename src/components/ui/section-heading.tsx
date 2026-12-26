@@ -17,13 +17,14 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        "flex flex-col gap-3",
+        "group flex flex-col gap-3",
         align === "center" && "items-center text-center",
         className,
       )}
     >
       {eyebrow ? (
-        <span className="font-mono text-xs tracking-[0.2em] text-primary uppercase">
+        <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-primary uppercase">
+          <span className="h-px w-5 origin-left bg-primary transition-[width] duration-300 group-hover:w-7" />
           {eyebrow}
         </span>
       ) : null}

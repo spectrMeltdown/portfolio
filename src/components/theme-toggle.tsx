@@ -22,7 +22,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       }
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary/40 hover:text-foreground",
+        "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground backdrop-blur-sm transition-[color,border-color,transform] duration-200 hover:scale-105 hover:border-primary/40 hover:text-foreground active:scale-95",
         className,
       )}
     >

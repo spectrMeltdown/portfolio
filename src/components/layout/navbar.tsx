@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/content/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -10,6 +10,12 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -82,10 +88,16 @@ export function Navbar() {
               href={link.href}
               aria-current={active === link.href ? "true" : undefined}
               className={cn(
-                "relative rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                "group relative rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground",
                 active === link.href && "text-foreground",
               )}
             >
+              <span
+                className={cn(
+                  "absolute inset-0 -z-10 rounded-full bg-secondary/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100",
+                  active === link.href && "hidden",
+                )}
+              />
               {link.label}
               {active === link.href ? (
                 <motion.span
@@ -103,7 +115,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={downloadResume}
-            className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary sm:block"
+            className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-sm sm:block"
           >
             Resume
           </button>
@@ -112,12 +124,21 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-9 place-items-center rounded-full border border-border bg-card md:hidden"
+            className="grid size-9 place-items-center rounded-full border border-border bg-card transition-colors hover:border-primary/50 hover:text-primary md:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
+
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className={cn(
+          "absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary/70 transition-opacity duration-300",
+          scrolled ? "opacity-100" : "opacity-0",
+        )}
+      />
 
       <AnimatePresence>
         {open ? (
@@ -137,7 +158,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-3 text-lg font-medium text-foreground/90 transition-colors hover:bg-secondary"
+                  className="rounded-xl px-3 py-3 text-lg font-medium text-foreground/90 transition-[background-color,transform] hover:translate-x-1 hover:bg-secondary"
                 >
                   {link.label}
                 </a>
