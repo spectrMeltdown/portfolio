@@ -1,10 +1,12 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { skillGroups } from "@/content/portfolio";
 
 export function About() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="about" className="container-page scroll-mt-24 py-20 md:py-28">
       <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -35,7 +37,7 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="rounded-2xl border border-border bg-card/50 p-5">
+            <div className="rounded-2xl border border-border bg-card/50 p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_16px_40px_-24px_var(--primary)]">
               <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
                 Focus
               </p>
@@ -62,13 +64,14 @@ export function About() {
                 key={group.title}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={reduceMotion ? undefined : { y: -3 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
                   duration: 0.5,
                   delay: index * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="rounded-2xl border border-border bg-card/50 p-5 transition-colors hover:border-primary/35"
+                className="rounded-2xl border border-border bg-card/50 p-5 transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-primary/35 hover:bg-card/75 hover:shadow-[0_16px_40px_-24px_var(--primary)]"
               >
                 <h3 className="text-sm font-semibold">{group.title}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

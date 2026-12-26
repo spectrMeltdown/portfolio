@@ -36,7 +36,7 @@ export function Experience() {
               delay={index * 0.05}
               className="relative"
             >
-              <article className="relative rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/30 md:p-7">
+              <article className="group relative rounded-2xl border border-border bg-card/50 p-6 transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-card/70 hover:shadow-[0_20px_44px_-28px_var(--primary)] md:p-7">
                 <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight">
@@ -60,7 +60,7 @@ export function Experience() {
                     {entry.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="relative pl-4 text-sm leading-relaxed text-muted-foreground before:absolute before:top-2 before:left-0 before:size-1.5 before:rounded-full before:bg-primary/70"
+                        className="relative pl-4 text-sm leading-relaxed text-muted-foreground before:absolute before:top-2 before:left-0 before:size-1.5 before:rounded-full before:bg-primary/70 before:transition-[background-color,transform] before:duration-200 group-hover:before:scale-125 group-hover:before:bg-primary"
                       >
                         {highlight}
                       </li>
@@ -69,20 +69,31 @@ export function Experience() {
                 ) : null}
               </article>
 
-              {isFaded ? (
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1/2 items-end justify-center bg-gradient-to-t from-background via-background/90 to-transparent pb-3">
-                  <button
-                    type="button"
-                    onClick={() => setExpanded(true)}
-                    aria-expanded={false}
-                    aria-controls="experience-list"
-                    className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-border bg-background/90 px-4 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-colors hover:border-primary/50 hover:text-primary"
+              <AnimatePresence>
+                {isFaded ? (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1/2 items-end justify-center bg-gradient-to-t from-background via-background/90 to-transparent pb-3"
                   >
-                    Show more
-                    <ChevronDown className="size-4" aria-hidden />
-                  </button>
-                </div>
-              ) : null}
+                    <button
+                      type="button"
+                      onClick={() => setExpanded(true)}
+                      aria-expanded={false}
+                      aria-controls="experience-list"
+                      className="group/show pointer-events-auto inline-flex items-center gap-2 rounded-full border border-border bg-background/90 px-4 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-md"
+                    >
+                      Show more
+                      <ChevronDown
+                        className="size-4 transition-transform duration-200 group-hover/show:translate-y-0.5"
+                        aria-hidden
+                      />
+                    </button>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </Reveal>
           );
         })}
@@ -104,10 +115,13 @@ export function Experience() {
                 onClick={() => setExpanded(false)}
                 aria-expanded
                 aria-controls="experience-list"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary"
+                className="group/less inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 text-sm font-medium transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-md"
               >
                 Show less
-                <ChevronUp className="size-4" aria-hidden />
+                <ChevronUp
+                  className="size-4 transition-transform duration-200 group-hover/less:-translate-y-0.5"
+                  aria-hidden
+                />
               </button>
             </motion.div>
           ) : null}

@@ -75,17 +75,23 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-[opacity,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-lg hover:shadow-primary/20"
             >
               View projects
-              <ArrowUpRight className="size-4" aria-hidden />
+              <ArrowUpRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden
+              />
             </a>
             <button
               type="button"
               onClick={downloadResume}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-semibold backdrop-blur-sm transition-colors hover:border-primary/50"
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-3 text-sm font-semibold backdrop-blur-sm transition-[color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary hover:shadow-sm"
             >
-              <FileText className="size-4" aria-hidden />
+              <FileText
+                className="size-4 transition-transform duration-200 group-hover:scale-110"
+                aria-hidden
+              />
               Download resume
             </button>
           </motion.div>
@@ -94,15 +100,25 @@ export function Hero() {
             {...fade(0.44)}
             className="mt-8 grid w-full max-w-xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-card/40 backdrop-blur-sm sm:grid-cols-3"
           >
-            {heroStats.map((stat) => (
-              <div key={stat.label} className="bg-card/60 px-4 py-4">
+            {heroStats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.45,
+                  delay: 0.55 + index * 0.07,
+                  ease: EASE,
+                }}
+                className="bg-card/60 px-4 py-4 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-card/85 hover:shadow-sm"
+              >
                 <dt className="text-sm font-semibold text-foreground">
                   {stat.value}
                 </dt>
                 <dd className="mt-1 text-xs text-muted-foreground">
                   {stat.label}
                 </dd>
-              </div>
+              </motion.div>
             ))}
           </motion.dl>
         </div>
