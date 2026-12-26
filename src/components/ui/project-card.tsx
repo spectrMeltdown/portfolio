@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import type { ProjectType } from "@/types";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -92,18 +91,9 @@ export function ProjectCard({
               !isEven && "lg:order-1",
             )}
           >
-            <div className="flex flex-col gap-2">
-              <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
-                {project.name}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {project.tech.map((tech) => (
-                  <Badge key={tech} tone="outline">
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-            </div>
+            <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
+              {project.name}
+            </h3>
 
             <dl className="flex flex-col gap-4">
               {project.problem ? (

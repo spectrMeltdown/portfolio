@@ -2,7 +2,9 @@ import z from "zod";
 
 export interface ProjectType {
   name: string;
-  tech: string[];
+  disabled?: boolean;
+  /** Lower values appear first in the Projects section. */
+  order?: number;
   link?: string;
   ghLink?: string;
   problem?: string;

@@ -10,8 +10,8 @@ export function Projects() {
     >
       <SectionHeading
         eyebrow="Projects"
-        title="Products that reached real users."
-        description="Each build started with a process problem and ended with something a team could rely on."
+        title="Systems designed around real problems."
+        description="A mix of shipped products and work in progress, each built around a practical problem and the system behind it."
       />
 
       <div className="mt-12 flex flex-col gap-6">

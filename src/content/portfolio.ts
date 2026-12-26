@@ -213,44 +213,66 @@ export const heroStats = [
   { value: "Full-stack", label: "Web, mobile, APIs" },
 ] as const;
 
-export const projects: ProjectType[] = [
+const projectEntries: ProjectType[] = [
   {
     name: "MABISA",
+    order: 1,
     problem:
       "Barangays needed a centralized way to submit and track governance compliance documents for DILG programs.",
     contribution:
       "Implemented document upload flows, role-based access and reporting features as part of the development team.",
     outcome:
       "Enabled structured submissions and streamlined reviewer validation across Aloran's 38 barangays.",
-    tech: ["HTML", "CSS", "Bootstrap", "JavaScript", "PHP", "MySQL"],
     link: "https://mabisa-aloran.com",
     ghLink: "https://github.com/spectrMeltdown/mabisa2.0",
   },
   {
-    name: "Block-Logic",
-    problem:
-      "Programming beginners need a friendlier way to understand logic without starting from syntax-heavy code.",
-    contribution:
-      "Built a visual block-based Android learning game with a companion web admin portal.",
-    outcome:
-      "Delivered an interactive platform that makes core programming concepts approachable for early learners.",
-    tech: ["Flutter", "Firebase"],
-    link: "https://block-logic.site",
-    ghLink: "",
-  },
-  {
     name: "Marathon Tracker",
+    order: 2,
     problem:
       "Device and organization tracking required a centralized interface for administration and monitoring.",
     contribution:
       "Developed an admin portal for managing tracker devices and organization-level setup.",
     outcome:
       "Improved visibility and control over device management workflows from a single web interface.",
-    tech: ["Flutter", "Firebase"],
     link: "https://marathon-tracking-device.web.app/",
     ghLink: "",
   },
+  {
+    name: "Five Nines",
+    order: 3,
+    problem:
+      "Players and developers need a safe, practical way to learn system design and reliability trade-offs without touching real infrastructure.",
+    contribution:
+      "Building an offline Flutter puzzle game where players wire infrastructure components on a freeform board and run traffic and failure scenarios against a deterministic evaluator.",
+    outcome:
+      "In progress — the early slice includes four bundled challenges, a deterministic simulator, board editor and local progress tracking, with cloud features and more chapters planned.",
+  },
+  {
+    name: "Block-Logic",
+    order: 4,
+    disabled: true,
+    problem:
+      "Programming beginners need a friendlier way to understand logic without starting from syntax-heavy code.",
+    contribution:
+      "Built a visual block-based Android learning game with a companion web admin portal.",
+    outcome:
+      "Delivered an interactive platform that makes core programming concepts approachable for early learners.",
+    link: "https://block-logic.site",
+    ghLink: "",
+  },
 ];
+
+/** Enabled projects ordered for display in the Projects section. */
+export const projects: ProjectType[] = projectEntries
+  .map((project, index) => ({ project, index }))
+  .filter(({ project }) => !project.disabled)
+  .sort(
+    (a, b) =>
+      (a.project.order ?? a.index) - (b.project.order ?? b.index) ||
+      a.index - b.index,
+  )
+  .map(({ project }) => project);
 
 export const socials = [
   {
